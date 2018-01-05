@@ -1,0 +1,96 @@
+Welcome to the madaaru-mk2 wiki!
+
+# DependencyServiceを呼び出す方法
+DependencyServiceとは、Formsで実装できない機能を、iOS,Androidそれぞれにネイティブで実装して,それを同じコードで呼べるようにしたもの
+
+## トースト通知
+DependencyService.Get<IMyFormsToast>().Show("Write " + string + "Messege here");  
+
+主にユーザにエラーを知らせたり、デバッグで使用することを想定  
+*iOS版ではトースト表示が短くてすべて表示できないバグあり  
+=>iOSのMyFormsToast.csの「トーストのサイズ(固定)」のところを動的に変えるように変更すれば良さそう（誰か！）
+## ローカル通知
+DependencyService.Get<INotificationService>().On("タイトル", "SubTitle", "本文");  
+
+ちなみに、Androidでタイトルとサブタイトルがどのよな関係で表示されるかはやってみないとよくわかない
+
+
+# 各ページの役割について
+
+ページの遷移先については写真を見たほうがわかりやすいです
+
+### App
+アプリ起動して呼ばれる最初のクラス  
+最初に表示するページ(LoginPage)をここで呼ぶ
+
+### LoginPage
+Loginするページ  
+MainPageを呼ぶ
+
+### MainPage
+購入済みリスト(BoughtListPage)、買うものリスト(BuyThingListPage)、Log-in,Log-outなどのボタンを配置
+
+### BoughtListPage
+購入済みの商品のリストを表示  
+購入したものを登録するための＋ボタンを配置  
+＋ボタンでChoiceShopPageを呼ぶ
+
+### ChoiceShopPage
+店の一覧を表示（選択可能にする）  
+登録する商品の買った店を選択する  
+選択した店の情報を持って次のページに行く
+
+### ScanBoughtThingPage
+ただのスキャンページ
+
+### ManualInputBoughtThingPage
+サーバがjancodeで商品名を取得できなかった場合、ユーザに商品名等を編集してもらう
+BoughtThingResultEditPageに遷移
+
+### BoughtThingResultEditPage
+商品名の結果を表示する  
+商品の個数を入力してもらう
+BoughtThingConcernPageへ
+
+
+### BoughtThingConcernPage
+商品情報の確認ページ  
+場合によっては次のCompleteBoughtThingPageと統合してもいいかも？
+
+### CompleteBoughtThingPage
+Postのタイミングをよく考えること  
+内容の確認して「おわり」,「もう一度」を押して貰う  
+おわりが押された場合購入済みリストに戻る  
+もう一度の場合はスキャン画面に
+
+### BuyThingListPage
+買うものリストを表示  
+買うものリストを追加するための＋ボタンを配置  
++ボタンが押されたらしたに書いてあるDisplayActionSheetを呼ぶ
+
+### DisplayActionSheet(新規作成方法を選択する用)
+「すでにあるリスト」「スキャンから」「自分で入力」の３選択肢を表示  
+それぞれの選択肢に対応したページに遷移する
+
+### ChoiceFromBoughtThingPage
+データベースからuserIDを元に過去に登録した商品を検索し、引っ張ってくる  
+それらをリスト表示して１つ選択できるようにする  
+商品情報を作ったらそれを持ってConcernBuyThingPageに遷移する
+
+### ScanBuyThingPage
+スキャンして商品名を引っ張ってくる  
+nullの場合下の(ManualInputBuyThingPage)ページに遷移する  
+商品情報を作ったらそれを持ってConcernBuyThingPageに遷移する
+
+### ManualInputBuyThingPage
+自分で入力するためのUIページ  
+商品情報を作ったらそれを持ってConcernBuyThingPageに遷移する
+
+### ConcernBuyThingPage
+内容の確認画面  
+「もう一度」「OK」ボタンを配置  
+「もう一度の場合」は直ぐに買うものリストページ(BuyThingListPage)に遷移する  
+「OK」の場合は、PostしてDisplayAlartでPostの処理が完了したことを知らせてBuyThingListPageに遷移する
+
+### DisplayAlart(サーバに登録が完了したことを知らせる用)
+サーバに登録が完了したことを知らせる
