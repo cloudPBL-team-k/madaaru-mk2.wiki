@@ -41,7 +41,8 @@ MainPageを呼ぶ
 選択した店の情報を持って次のページに行く
 
 ### ScanBoughtThingPage
-ただのスキャンページ
+ただのスキャンページ  
+ZXingのスキャンライブラリを使うと起動するのでソリューション上に特にファイルはない
 
 ### ManualInputBoughtThingPage
 サーバがjancodeで商品名を取得できなかった場合、ユーザに商品名等を編集してもらう
