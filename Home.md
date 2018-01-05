@@ -27,7 +27,7 @@ DependencyService.Get<INotificationService>().On("タイトル", "SubTitle", "�
 Loginするページ  
 MainPageを呼ぶ
 
-### MainPage
+### madaaru_mk2Page(MainPage)
 購入済みリスト(BoughtListPage)、買うものリスト(BuyThingListPage)、Log-in,Log-outなどのボタンを配置
 
 ### BoughtListPage
