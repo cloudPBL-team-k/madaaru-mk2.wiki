@@ -1,15 +1,30 @@
 Welcome to the madaaru-mk2 wiki!
 
+# Tips
+### InitializeComponent();の赤線  
+madaaru_mk2PageのInitializeComponent();に赤線が付くバグ  
+エラー文章: Use expression body for constructors   
+http://www.nuits.jp/entry/2016/05/20/215912  
+
+**最も簡単な解決法: 気にしない **
+
+### 新しいクラスを追加したい時のファイルの追加について
+新しいページを追加したい時  
+Forms=>フォーム ContentPage Xamlを選択  
+  
+新しいクラスを追加したい時  
+General=>空のクラス
+
 # DependencyServiceを呼び出す方法
 DependencyServiceとは、Formsで実装できない機能を、iOS,Androidそれぞれにネイティブで実装して,それを同じコードで呼べるようにしたもの
 
-## トースト通知
+### トースト通知
 DependencyService.Get<IMyFormsToast>().Show("Write " + string + "Messege here");  
 
 主にユーザにエラーを知らせたり、デバッグで使用することを想定  
 *iOS版ではトースト表示が短くてすべて表示できないバグあり  
 =>iOSのMyFormsToast.csの「トーストのサイズ(固定)」のところを動的に変えるように変更すれば良さそう（誰か！）
-## ローカル通知
+### ローカル通知
 DependencyService.Get<INotificationService>().On("タイトル", "SubTitle", "本文");  
 
 ちなみに、Androidでタイトルとサブタイトルがどのよな関係で表示されるかはやってみないとよくわかない
