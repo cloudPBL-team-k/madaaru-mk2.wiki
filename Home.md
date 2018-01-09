@@ -1,5 +1,11 @@
 Welcome to the madaaru-mk2 wiki!
 
+# 【重要】WrappedHttpClientクラスについて
+従来のHttpClientクラスをラップしたWrappedHttpClientクラスを用意しています  
+このクラスでユーザ認証を行う処理を実装する予定です  
+今後はこちらを利用するようにお願いします   
+また、コピペしてくる場合は置換をお願いします(右クリックのクイック修正で変えてくれる)
+
 # Tips
 ### InitializeComponent();の赤線  
 madaaru_mk2PageのInitializeComponent();に赤線が付くバグ  
@@ -10,6 +16,8 @@ http://www.nuits.jp/entry/2016/05/20/215912
 
 ### GetJsonからGetObjectsに改名
 GetObjectsに改名したのでコピペしてくるときは適宜書き換えておいてください
+GetJson gj = new GetJson();から  
+GetObjects go = new GetObjects();に変えましょう  
 
 ### 新しいクラスを追加したい時のファイルの追加について
 新しいページを追加したい時  
