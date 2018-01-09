@@ -4,7 +4,8 @@ Welcome to the madaaru-mk2 wiki!
 従来のHttpClientクラスをラップしたWrappedHttpClientクラスを用意しています  
 このクラスでユーザ認証を行う処理を実装する予定です  
 今後はこちらを利用するようにお願いします   
-また、コピペしてくる場合は置換をお願いします(右クリックのクイック修正で変えてくれる)
+また、コピペしてくる場合は置換をお願いします(右クリックのクイック修正で変えてくれる)  
+例として、GetObjectsやPostJsonクラスを見るとわかりやすいと思います。
 
 # Tips
 ### InitializeComponent();の赤線  
