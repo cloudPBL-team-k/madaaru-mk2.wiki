@@ -8,6 +8,9 @@ http://www.nuits.jp/entry/2016/05/20/215912
 
 **最も簡単な解決法: 気にしない **
 
+### GetJsonからGetObjectsに改名
+GetObjectsに改名したのでコピペしてくるときは適宜書き換えておいてください
+
 ### 新しいクラスを追加したい時のファイルの追加について
 新しいページを追加したい時  
 Forms=>フォーム ContentPage Xamlを選択  
